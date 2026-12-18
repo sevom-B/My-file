@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آزمونک شاد جدول ضرب ۲ و ۳</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #ff9f43;
+      --pink: #ff6b9d;
+      --purple: #a55eea;
+      --cyan: #2bcbba;
+      --blue: #45aaf2;
+      --green: #26de81;
+      --yellow: #fed330;
+      --text: #2d3436;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: linear-gradient(160deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+      min-height: 100vh;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.15;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.2; }
+      90% { opacity: 0.15; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: fadeDown 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-badges {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5.5vw, 2.6rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.35;
+      text-shadow: 0 4px 30px rgba(255,159,67,0.3);
+    }
+    h1 span {
+      background: linear-gradient(90deg, #ff9f43, #ff6b9d, #a55eea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.65);
+      font-weight: 500;
+    }
+
+    .stars-row {
+      font-size: 20px;
+      letter-spacing: 8px;
+      margin: 12px 0 4px;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .progress-wrap {
+      background: rgba(255,255,255,0.08);
+      border-radius: 50px;
+      height: 10px;
+      margin: 0 auto 28px;
+      max-width: 320px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9f43, #ff6b9d, #a55eea);
+      border-radius: 50px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px rgba(255,107,157,0.5);
+    }
+
+    .score-board {
+      display: none;
+      text-align: center;
+      background: rgba(255,255,255,0.95);
+      border-radius: 28px;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .score-board.show { display: block; }
+    .score-board::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,159,67,0.08) 0%, transparent 60%);
+      animation: rotateGlow 8s linear infinite;
+    }
+    @keyframes rotateGlow { to { transform: rotate(360deg); } }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.75); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .score-title { font-size: 16px; font-weight: 600; color: #636e72; margin-bottom: 4px; position: relative; }
+    .score-number {
+      font-size: 52px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff9f43, #a55eea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+    .score-msg { font-size: 15px; color: #2d3436; margin-top: 6px; font-weight: 600; position: relative; }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.97);
+      border-radius: 22px;
+      padding: 18px 18px 18px 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 3px solid transparent;
+      position: relative;
+      overflow: hidden;
+      animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 6px; height: 100%;
+      border-radius: 0 22px 22px 0;
+      opacity: 0.9;
+    }
+    .card:nth-child(6n+1)::after { background: linear-gradient(180deg, #ff9f43, #ee8530); }
+    .card:nth-child(6n+2)::after { background: linear-gradient(180deg, #45aaf2, #2d98da); }
+    .card:nth-child(6n+3)::after { background: linear-gradient(180deg, #ff6b9d, #e84393); }
+    .card:nth-child(6n+4)::after { background: linear-gradient(180deg, #a55eea, #8854d0); }
+    .card:nth-child(6n+5)::after { background: linear-gradient(180deg, #2bcbba, #0fb9b1); }
+    .card:nth-child(6n+6)::after { background: linear-gradient(180deg, #fed330, #f7b731); }
+
+    .card:nth-child(1) { animation-delay: 0.04s; }
+    .card:nth-child(2) { animation-delay: 0.08s; }
+    .card:nth-child(3) { animation-delay: 0.12s; }
+    .card:nth-child(4) { animation-delay: 0.16s; }
+    .card:nth-child(5) { animation-delay: 0.20s; }
+    .card:nth-child(6) { animation-delay: 0.24s; }
+    .card:nth-child(7) { animation-delay: 0.28s; }
+    .card:nth-child(8) { animation-delay: 0.32s; }
+    .card:nth-child(9) { animation-delay: 0.36s; }
+    .card:nth-child(10) { animation-delay: 0.40s; }
+    .card:nth-child(11) { animation-delay: 0.44s; }
+    .card:nth-child(12) { animation-delay: 0.48s; }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card:hover {
+      transform: translateY(-7px) scale(1.025);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.22);
+    }
+
+    .card.correct {
+      border-color: #26de81;
+      background: linear-gradient(135deg, #e6fff4 0%, #ffffff 60%);
+      box-shadow: 0 8px 30px rgba(38,222,129,0.25);
+    }
+    .card.wrong {
+      border-color: #ff6b6b;
+      background: linear-gradient(135deg, #fff0f0 0%, #ffffff 60%);
+      animation: shake 0.45s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .num {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 17px; color: white;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    }
+    .card:nth-child(6n+1) .num { background: linear-gradient(135deg, #ff9f43, #ee8530); }
+    .card:nth-child(6n+2) .num { background: linear-gradient(135deg, #45aaf2, #2d98da); }
+    .card:nth-child(6n+3) .num { background: linear-gradient(135deg, #ff6b9d, #e84393); }
+    .card:nth-child(6n+4) .num { background: linear-gradient(135deg, #a55eea, #8854d0); }
+    .card:nth-child(6n+5) .num { background: linear-gradient(135deg, #2bcbba, #0fb9b1); }
+    .card:nth-child(6n+6) .num { background: linear-gradient(135deg, #fed330, #f7b731); color: #2d3436; }
+
+    /* LTR for multiplication expressions */
+    .question-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      flex: 1;
+    }
+    .question {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #2d3436;
+      white-space: nowrap;
+    }
+    .equals {
+      font-size: 22px;
+      font-weight: 700;
+      color: #636e72;
+    }
+
+    input.answer {
+      width: 72px; height: 46px;
+      border: 2.5px solid #e0e0e0;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 800;
+      font-family: 'Vazirmatn', sans-serif;
+      color: #2d3436;
+      outline: none;
+      transition: all 0.25s;
+      background: #f7f8fa;
+      direction: ltr;
+    }
+    input.answer:focus {
+      border-color: #ff9f43;
+      background: #fff;
+      box-shadow: 0 0 0 5px rgba(255,159,67,0.22);
+    }
+    input.answer::placeholder { color: #b2bec3; font-weight: 600; }
+
+    .card.correct input.answer {
+      border-color: #26de81;
+      background: #e6fff4;
+      color: #00b894;
+    }
+    .card.wrong input.answer {
+      border-color: #ff6b6b;
+      background: #fff0f0;
+      color: #d63031;
+    }
+
+    .result-icon {
+      font-size: 24px;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
+    }
+    .card.correct .result-icon,
+    .card.wrong .result-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    button {
+      font-family: 'Vazirmatn', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px 36px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-check {
+      background: linear-gradient(135deg, #ff9f43 0%, #ff6b9d 50%, #a55eea 100%);
+      background-size: 200% 200%;
+      color: white;
+      box-shadow: 0 8px 28px rgba(255,107,157,0.4);
+      animation: gradientShift 4s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .btn-check:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 14px 40px rgba(255,107,157,0.55);
+    }
+    .btn-check:active { transform: scale(0.97); }
+
+    .btn-reset {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
+    }
+    .btn-reset:hover {
+      background: rgba(255,255,255,0.22);
+      transform: translateY(-3px);
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 10px;
+    }
+    .designer {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    #confetti {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @media (max-width: 520px) {
+      .question { font-size: 19px; }
+      input.answer { width: 62px; height: 42px; font-size: 18px; }
+      .card { padding: 14px 14px 14px 12px; gap: 10px; }
+      .num { width: 38px; height: 38px; font-size: 15px; border-radius: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-particles" id="particles"></div>
+  <canvas id="confetti"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="top-badges">
+        <div class="badge">🎯 فقط ضرب ۲ و ۳</div>
+        <div class="badge">✨ ۱۲ سوال ساده</div>
+      </div>
+      <div class="stars-row">⭐ 🌟 ✨</div>
+      <h1>آزمونک شاد <span>جدول ضرب</span></h1>
+      <p class="subtitle">سوالات پراکنده و ساده • جواب بده و امتیاز بگیر!</p>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="score-board" id="scoreBoard">
+      <div class="score-title">نتیجه تو</div>
+      <div class="score-number" id="scoreNum">۰ از ۱۲</div>
+      <div class="score-msg" id="scoreMsg"></div>
+    </div>
+
+    <div class="quiz-grid" id="quizGrid"></div>
+
+    <div class="actions">
+      <button class="btn-check" onclick="checkAnswers()">✅ بررسی جواب‌ها</button>
+      <button class="btn-reset" onclick="resetQuiz()">🔄 شروع دوباره</button>
+    </div>
+
+    <footer>
+      <p class="designer">طراح: مریم دین دوست</p>
+    </footer>
+  </div>
+
+  <script>
+    const questions = [
+      { q: '3 × 2', a: 6 },
+      { q: '5 × 2', a: 10 },
+      { q: '4 × 3', a: 12 },
+      { q: '8 × 2', a: 16 },
+      { q: '6 × 3', a: 18 },
+      { q: '7 × 2', a: 14 },
+      { q: '9 × 3', a: 27 },
+      { q: '2 × 2', a: 4 },
+      { q: '10 × 3', a: 30 },
+      { q: '1 × 2', a: 2 },
+      { q: '3 × 3', a: 9 },
+      { q: '4 × 2', a: 8 },
+    ];
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let currentQuestions = shuffle([...questions]);
+    let filledCount = 0;
+
+    function renderQuiz() {
+      const grid = document.getElementById('quizGrid');
+      grid.innerHTML = '';
+      filledCount = 0;
+      updateProgress();
+
+      currentQuestions.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.answer = item.a;
+        card.innerHTML = `
+          <div class="num">${i + 1}</div>
+          <div class="question-wrap">
+            <div class="question">${item.q}</div>
+            <div class="equals">=</div>
+            <input type="number" class="answer" inputmode="numeric" placeholder="؟"
+                   oninput="onInputChange()" />
+          </div>
+          <div class="result-icon"></div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function onInputChange() {
+      const inputs = document.querySelectorAll('input.answer');
+      filledCount = [...inputs].filter(inp => inp.value !== '').length;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const pct = (filledCount / 12) * 100;
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function checkAnswers() {
+      const cards = document.querySelectorAll('.card');
+      let correct = 0;
+
+      cards.forEach(card => {
+        const input = card.querySelector('input');
+        const icon = card.querySelector('.result-icon');
+        const userAns = parseInt(input.value, 10);
+        const realAns = parseInt(card.dataset.answer, 10);
+
+        card.classList.remove('correct', 'wrong');
+
+        if (userAns === realAns) {
+          card.classList.add('correct');
+          icon.textContent = '🎉';
+          correct++;
+        } else {
+          card.classList.add('wrong');
+          icon.textContent = '😅';
+        }
+      });
+
+      const board = document.getElementById('scoreBoard');
+      const num = document.getElementById('scoreNum');
+      const msg = document.getElementById('scoreMsg');
+      board.classList.add('show');
+      num.textContent = correct + ' از ۱۲';
+
+      if (correct === 12) {
+        msg.textContent = 'عالی بودی! همه رو درست گفتی 🌟🔥';
+        launchConfetti();
+      } else if (correct >= 9) {
+        msg.textContent = 'خیلی خوبه! کمی تمرین بیشتر و عالی می‌شی 💪';
+      } else if (correct >= 6) {
+        msg.textContent = 'خوبه، ولی می‌تونی بهتر باشی! دوباره امتحان کن ✨';
+      } else {
+        msg.textContent = 'اشکالی نداره! یک بار دیگه با دقت جواب بده 😊';
+      }
+
+      board.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz() {
+      currentQuestions = shuffle([...questions]);
+      renderQuiz();
+      document.getElementById('scoreBoard').classList.remove('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#ff9f43','#ff6b9d','#a55eea','#2bcbba','#fed330','#45aaf2','#26de81'];
+      const pieces = Array.from({length: 140}, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: Math.random() * 11 + 5,
+        h: Math.random() * 7 + 3,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        speed: Math.random() * 3.5 + 2,
+        rot: Math.random() * 360,
+        rotSpeed: Math.random() * 8 - 4
+      }));
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.rot += p.rotSpeed;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 200) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    (function createParticles() {
+      const container = document.getElementById('particles');
+      const colors = ['#ff9f43','#ff6b9d','#a55eea','#2bcbba','#45aaf2'];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 60 + 20;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.background = colors[Math.floor(Math.random()*colors.length)];
+        p.style.animationDuration = (Math.random() * 12 + 10) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(p);
+      }
+    })();
+
+    renderQuiz();
+  </script>
+</body>
+</html>
